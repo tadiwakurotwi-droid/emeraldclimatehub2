@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EmeraldClimateHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        earth: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-earth-800 bg-earth-50 antialiased">
+
+    <!-- Corner Toggle Button -->
+    <button id="corner-toggle" class="fixed top-4 left-4 z-50 bg-emerald-900 text-white p-3 rounded-full shadow-xl hover:bg-emerald-800 transition-all duration-300 hover:scale-110 border-2 border-emerald-400">
+        <i data-lucide="layout-grid" class="h-6 w-6" id="toggle-icon"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="fixed left-0 top-0 h-full w-64 bg-emerald-900 z-40 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col" id="sidebar">
+        
+        <!-- Close Button -->
+        <button id="sidebar-close" class="absolute top-4 right-4 text-emerald-300 hover:text-white p-2 transition-colors z-50">
+            <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Logo Section -->
+        <div class="pt-16 pb-4 px-4 border-b border-emerald-800 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                    <i data-lucide="users" class="h-6 w-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-white text-lg leading-tight">EmeraldClimate</span>
+                    <span class="text-sm text-emerald-300 leading-tight">Hub</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 space-y-1 px-3">
+            <a href="index.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="home" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Home</span>
+            </a>
+            <a href="about.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl bg-emerald-800 text-white transition-all group">
+                <i data-lucide="info" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">About</span>
+            </a>
+            
+            <a href="volunteer.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="heart-handshake" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Get Involved</span>
+            </a>
+            <a href="news.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="newspaper" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">News</span>
+            </a>
+            <a href="quiz.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="brain" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Quiz</span>
+            </a>
+            
+            <a href="index.html#contact" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="mail" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300"></div>
+
+    <!-- Top Bar -->
+    <div id="navbar" class="fixed top-0 left-0 right-0 h-16 bg-emerald-900/90 backdrop-blur-sm z-20 flex items-center justify-center px-4 lg:px-16">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-white"></i>
+            </div>
+            <span class="text-white font-bold text-lg">EmeraldClimateHub</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.photos/nature/1200x630/65" alt="Zimbabwe landscape" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/80 via-emerald-800/70 to-emerald-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+            <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">About EmeraldClimateHub</h1>
+            <p class="text-lg md:text-xl text-emerald-100 max-w-2xl mx-auto">Empowering communities across Zimbabwe through education, action, and sustainable solutions for a greener tomorrow.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-emerald-900 mb-4">Our Mission & Vision</h2>
+                <div class="w-24 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                <div class="bg-emerald-50 rounded-3xl p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="users" class="h-8 w-8 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-earth-800 mb-4">Youth Education</h3>
+                    <p class="text-earth-600">We educate the youth on the importance of climate action, sustainability, and environmental stewardship to build a generation of eco-conscious leaders.</p>
+                </div>
+
+                <div class="bg-emerald-50 rounded-3xl p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="heart" class="h-8 w-8 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-earth-800 mb-4">Women & Elderly</h3>
+                    <p class="text-earth-600">Working closely with women and elderly community members, we provide essential knowledge on climate adaptation and sustainable living practices.</p>
+                </div>
+
+                <div class="bg-emerald-50 rounded-3xl p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="hand-heart" class="h-8 w-8 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-earth-800 mb-4">Community Support</h3>
+                    <p class="text-earth-600">We assist the less privileged through clean-up campaigns, educational workshops, and hands-on environmental projects.</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="font-serif text-2xl font-bold text-emerald-900">Where We Work</h3>
+                    <p class="text-earth-600 text-lg leading-relaxed">
+                        Based in the heart of Harare, Zimbabwe, EmeraldClimateHub extends its reach across the capital city and into surrounding areas including Murehwa. Our team is dedicated to serving both urban communities and rural populations, ensuring that climate education and sustainable solutions are accessible to all.
+                    </p>
+                    <p class="text-earth-600 text-lg leading-relaxed">
+                        From the bustling streets of Eastlea to the rural landscapes outside Harare, we bring practical environmental solutions directly to the communities that need them most.
+                    </p>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-emerald-200 rounded-2xl transform -rotate-2 opacity-50"></div>
+                    <img src="https://static.photos/outdoor/640x360/25" alt="Community work in Zimbabwe" class="relative rounded-2xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="py-20 md:py-32 bg-emerald-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-800 rounded-full opacity-30 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-emerald-800 rounded-full opacity-30 translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Our Key Achievement</h2>
+                <p class="text-emerald-200 max-w-2xl mx-auto text-lg">Pioneering sustainable energy solutions in Zimbabwean communities</p>
+            </div>
+
+            <!-- Biogas Project Gallery - Women Educated -->
+            <div class="grid md:grid-cols-2 gap-6 mt-8 mb-8">
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-emerald-500 rounded-2xl opacity-20 blur-lg group-hover:opacity-30 transition-opacity"></div>
+                    <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/565212704_18061442219437141_2900781983357852647_n.jpg" alt="Women participants in biogas training program" class="relative rounded-2xl shadow-xl w-full object-cover h-[300px]">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-900/90 to-transparent p-4 rounded-b-2xl">
+                        <p class="text-white text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="h-4 w-4"></i>
+                            Hands on biogas education and training
+                        </p>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-emerald-500 rounded-2xl opacity-20 blur-lg group-hover:opacity-30 transition-opacity"></div>
+                    <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/564605803_18061442225437141_3891881530390271517_n.jpg" alt="Hands-on biogas training session" class="relative rounded-2xl shadow-xl w-full object-cover h-[300px]">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-900/90 to-transparent p-4 rounded-b-2xl">
+                        <p class="text-white text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="users" class="h-4 w-4"></i>
+                            Women educated through our biogas program
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-emerald-800/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-emerald-700">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="inline-flex items-center gap-2 bg-emerald-600/50 px-4 py-2 rounded-full mb-6">
+                            <i data-lucide="award" class="h-5 w-5 text-emerald-300"></i>
+                            <span class="font-semibold text-emerald-100">Flagship Project</span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-bold mb-4">Biogas Implementation Project</h3>
+                        <p class="text-emerald-100 text-lg mb-6 leading-relaxed">
+                            EmeraldClimateHub successfully implemented a groundbreaking biogas project that has transformed how communities access and utilize clean energy. We didn't just teach residents about biogas technology—we provided them with the practical tools and ongoing support needed to maximize the biogas baseline project.
+                        </p>
+                        <div class="bg-emerald-900/30 rounded-xl p-4 mb-6 border border-emerald-600/30">
+                            <h4 class="font-semibold text-emerald-200 mb-2 flex items-center gap-2">
+                                <i data-lucide="users" class="h-5 w-5"></i>
+                                Women Empowerment Through Education
+                            </h4>
+                            <p class="text-emerald-100 text-sm">
+                                Our program specifically targeted women in the community, providing them with comprehensive hands-on training in biogas system operation and maintenance. Through practical workshops and field demonstrations, these women gained valuable skills in sustainable energy management, enabling them to lead the clean energy transition in their households and communities.
+                            </p>
+                        </div>
+                        <ul class="space-y-3 text-emerald-100">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Taught communities the science and application of biogas production</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Provided essential tools and equipment for biogas system installation</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Ongoing support to maximize biogas production and efficiency</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Reduced dependency on traditional fuels while promoting clean energy alternatives</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-emerald-500 rounded-2xl opacity-20 blur-lg"></div>
+                            <img src="https://static.photos/technology/640x360/45" alt="Biogas project implementation" class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <div class="text-center p-6">
+                    <div class="text-4xl font-bold text-emerald-300 mb-2">500+</div>
+                    <p class="text-emerald-100">Community Members Educated</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-4xl font-bold text-emerald-300 mb-2">50+</div>
+                    <p class="text-emerald-100">Clean-up Campaigns</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-4xl font-bold text-emerald-300 mb-2">20+</div>
+                    <p class="text-emerald-100">Biogas Systems Installed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="py-20 md:py-32 bg-earth-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-emerald-900 mb-4">What We Do</h2>
+                <p class="text-earth-600 max-w-2xl mx-auto">From community clean-ups to educational outreach, we're actively working to protect Zimbabwe's environment</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
+                        <i data-lucide="trash-2" class="h-6 w-6 text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="font-bold text-earth-800 mb-2">Clean-up Campaigns</h4>
+                    <p class="text-earth-600 text-sm">Regular community clean-ups in Harare and surrounding areas to keep our environment pristine.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
+                        <i data-lucide="graduation-cap" class="h-6 w-6 text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="font-bold text-earth-800 mb-2">Education Programs</h4>
+                    <p class="text-earth-600 text-sm">Teaching the less privileged about climate change, sustainability, and environmental protection.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
+                        <i data-lucide="zap" class="h-6 w-6 text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="font-bold text-earth-800 mb-2">Clean Energy</h4>
+                    <p class="text-earth-600 text-sm">Implementing biogas projects and promoting renewable energy solutions in communities.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
+                        <i data-lucide="users" class="h-6 w-6 text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="font-bold text-earth-800 mb-2">Community Outreach</h4>
+                    <p class="text-earth-600 text-sm">Extending our programs from Harare to rural areas like Murehwa, ensuring no community is left behind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-emerald-50 rounded-3xl p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-emerald-900 mb-6">Our Headquarters</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="map-pin" class="h-5 w-5 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-earth-800">Address</p>
+                                    <p class="text-earth-600">54 Clyde Rd Eastlea<br>Harare, Zimbabwe</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="phone" class="h-5 w-5 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-earth-800">Phone</p>
+                                    <p class="text-earth-600">+263771718481</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="h-5 w-5 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-earth-800">Email</p>
+                                    <p class="text-earth-600">emeraldclimatehub@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <a href="volunteer.html" class="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-emerald-700 transition-all">
+                                Join Our Mission
+                                <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-emerald-200 rounded-2xl transform rotate-2 opacity-50"></div>
+                        <div class="relative bg-emerald-100 rounded-2xl p-8 flex items-center justify-center h-[300px]">
+                            <div class="text-center">
+                                <i data-lucide="map" class="h-20 w-20 text-emerald-400 mx-auto mb-4"></i>
+                                <p class="text-emerald-700 font-medium">Located in the heart of Harare<br>Serving communities across Zimbabwe</p>
+                                <div class="flex justify-center gap-2 mt-4">
+                                    <span class="px-3 py-1 bg-emerald-200 rounded-full text-sm text-emerald-800">Harare</span>
+                                    <span class="px-3 py-1 bg-emerald-200 rounded-full text-sm text-emerald-800">Murehwa</span>
+                                    <span class="px-3 py-1 bg-emerald-200 rounded-full text-sm text-emerald-800">Beyond</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 md:py-32 bg-earth-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-emerald-900 mb-4">Meet Our Team</h2>
+                <p class="text-earth-600 max-w-2xl mx-auto">The passionate individuals driving climate action and sustainable change in our communities.</p>
+                <div class="w-24 h-1 bg-emerald-500 mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 - Team Leader -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/581044076_18063885563437141_4268947770920948835_n.jpg" alt="Team Leader" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Team Leader</p>
+                        <p class="text-earth-600 text-sm">Provides strategic direction and leadership, guiding our organization's mission and ensuring effective team coordination across all projects.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 - Grant Writer and Fundraiser -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/581419954_18063885545437141_8208685105465564605_n.jpg" alt="Grant Writer and Fundraiser" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Grant Writer & Fundraiser</p>
+                        <p class="text-earth-600 text-sm">Secures vital funding through compelling grant proposals and innovative fundraising campaigns to support our environmental initiatives.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 - Assistant Programs Coordinator -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/580867552_18063885542437141_6777456343110625650_n.jpg" alt="Assistant Programs Coordinator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Assistant Programs Coordinator</p>
+                        <p class="text-earth-600 text-sm">Supports program planning and execution, ensuring smooth implementation of community projects and educational workshops.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 - Information and Technology Lead -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/583472275_18063885614437141_1608301239053798919_n.jpg" alt="Information and Technology Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Information & Technology Lead</p>
+                        <p class="text-earth-600 text-sm">Manages our digital infrastructure, data systems, and technological solutions to streamline operations and enhance our online presence.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 - Finance and Operations Lead -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/581437292_18063885608437141_4488894344113342485_n.jpg" alt="Finance and Operations Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Finance & Operations Lead</p>
+                        <p class="text-earth-600 text-sm">Oversees financial management, budgeting, and operational efficiency to ensure resources are optimally utilized for maximum impact.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 - Communications and Advocacy Lead -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/583124534_18063885572437141_86984342477227307_n.jpg" alt="Communications and Advocacy Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Communications & Advocacy Lead</p>
+                        <p class="text-earth-600 text-sm">Amplifies our voice through strategic communications, media relations, and advocacy campaigns to drive climate action awareness.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 7 - Online Campaign Lead -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group md:col-span-2 lg:col-span-1 md:max-w-sm md:mx-auto lg:max-w-none">
+                    <div class="h-64 overflow-hidden bg-emerald-100">
+                        <img src="https://huggingface.co/spaces/Tadz12/deepsite-project-8nkh2/resolve/main/images/582868607_18063885581437141_6859084874532906501_n.jpg" alt="Online Campaign Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl text-earth-800 mb-1">Team Member</h3>
+                        <p class="text-emerald-600 text-sm font-medium mb-3">Online Campaign Lead</p>
+                        <p class="text-earth-600 text-sm">Manages digital campaigns and online engagement strategies to mobilize virtual communities for environmental action and awareness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-earth-900 text-earth-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                
+                <p class="text-sm">&copy; 2024 EmeraldClimateHub. All rights reserved.</p>
+                <p class="text-sm">54 Clyde Rd Eastlea, Harare, Zimbabwe</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const cornerToggle = document.getElementById('corner-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+            setTimeout(() => sidebarOverlay.classList.add('active'), 10);
+            toggleIcon.setAttribute('data-lucide', 'chevron-left');
+            lucide.createIcons();
+            // Hide toggle button when sidebar is open
+            document.getElementById('corner-toggle').classList.add('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+            toggleIcon.setAttribute('data-lucide', 'layout-grid');
+            lucide.createIcons();
+            // Show toggle button when sidebar is closed
+            document.getElementById('corner-toggle').classList.remove('hidden');
+        }
+
+        cornerToggle?.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        sidebarClose?.addEventListener('click', closeSidebar);
+        sidebarOverlay?.addEventListener('click', closeSidebar);
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

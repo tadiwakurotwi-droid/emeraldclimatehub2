@@ -1,0 +1,202 @@
+/* Custom Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #10b981;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #059669;
+}
+
+/* Quiz option hover effects */
+.quiz-option {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid #e7e5e4;
+}
+
+.quiz-option:hover {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+    transform: translateX(5px);
+}
+
+.quiz-option.correct {
+    border-color: #10b981;
+    background-color: #d1fae5;
+}
+
+.quiz-option.incorrect {
+    border-color: #ef4444;
+    background-color: #fee2e2;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+}
+
+/* Corner Toggle Button */
+#corner-toggle {
+    transition: all 0.3s ease;
+}
+
+#corner-toggle:hover {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+/* Sidebar/Corner Navigation Styles */
+#sidebar {
+    transition: transform 0.3s ease-in-out;
+}
+
+#sidebar.open {
+    transform: translateX(0);
+}
+
+/* Overlay */
+#sidebar-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Active navigation state */
+.nav-link.active {
+    background-color: #059669;
+    color: white;
+}
+
+/* Main content - no offset needed since sidebar is hidden by default */
+body {
+    margin-left: 0;
+    padding-top: 4rem;
+}
+
+/* Adjust hero section since it no longer needs to account for sidebar */
+#home {
+    padding-top: 0;
+}
+
+/* Image hover zoom effect */
+.group:hover img {
+    transform: scale(1.05);
+}
+
+/* Form input focus animation */
+input:focus, select:focus, textarea:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+/* Button press effect */
+button:active {
+    transform: scale(0.98);
+}
+
+/* Loading state for buttons */
+button.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Accessibility - Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #059669;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-to-main:focus {
+    top: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .quiz-option {
+        border-width: 3px;
+    }
+    
+    .text-emerald-600 {
+        color: #047857;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}

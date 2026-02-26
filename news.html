@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Updates - EmeraldClimateHub</title>
+    <meta name="description" content="Latest news on climate change, environmental degradation, wildlife facts from Africa and Asia, and geopolitics affecting our planet.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        earth: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-earth-800 bg-earth-50 antialiased">
+
+    <!-- Corner Toggle Button (Always Visible) -->
+    <button id="corner-toggle" class="fixed top-4 left-4 z-50 bg-emerald-900 text-white p-3 rounded-full shadow-xl hover:bg-emerald-800 transition-all duration-300 hover:scale-110 border-2 border-emerald-400">
+        <i data-lucide="layout-grid" class="h-6 w-6" id="toggle-icon"></i>
+    </button>
+
+    <!-- Corner Navigation Sidebar (Hidden by default) -->
+    <nav class="fixed left-0 top-0 h-full w-64 bg-emerald-900 z-40 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col" id="sidebar">
+        
+        <!-- Close Button -->
+        <button id="sidebar-close" class="absolute top-4 right-4 text-emerald-300 hover:text-white p-2 transition-colors z-50">
+            <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Logo Section -->
+        <div class="pt-16 pb-4 px-4 border-b border-emerald-800 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                    <i data-lucide="users" class="h-6 w-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-white text-lg leading-tight">EmeraldClimate</span>
+                    <span class="text-sm text-emerald-300 leading-tight">Hub</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Links -->
+        <div class="flex-1 overflow-y-auto py-4 space-y-1 px-3">
+            <a href="index.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="home" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Home</span>
+            </a>
+            <a href="about.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="info" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">About</span>
+            </a>
+            <a href="volunteer.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="heart-handshake" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Get Involved</span>
+            </a>
+            <a href="news.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl bg-emerald-800 text-white transition-all group">
+                <i data-lucide="newspaper" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">News</span>
+            </a>
+            <a href="quiz.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="brain" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Quiz</span>
+            </a>
+            
+            <a href="index.html#contact" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="mail" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Contact</span>
+            </a>
+        </div>
+
+        <!-- Close Button -->
+        <button id="sidebar-close" class="absolute top-4 right-4 text-emerald-300 hover:text-white p-2 transition-colors">
+            <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+    </nav>
+
+    <!-- Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300"></div>
+
+    <!-- Top Bar -->
+    <div id="navbar" class="fixed top-0 left-0 right-0 h-16 bg-emerald-900/90 backdrop-blur-sm z-20 flex items-center justify-center px-4 lg:px-16">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-white"></i>
+            </div>
+            <span class="text-white font-bold text-lg">EmeraldClimateHub</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.photos/nature/1200x630/88" alt="Global environmental news" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/80 via-emerald-800/70 to-emerald-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+            <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Environmental News & Updates</h1>
+            <p class="text-lg md:text-xl text-emerald-100 max-w-2xl mx-auto">Stay informed on climate change, environmental degradation, wildlife conservation, and geopolitics affecting our planet.</p>
+        </div>
+    </section>
+
+    <!-- News Categories Navigation -->
+    <section class="sticky top-16 bg-white border-b border-emerald-100 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex overflow-x-auto py-4 gap-4 no-scrollbar">
+                <button onclick="filterNews('all')" class="news-filter active px-4 py-2 rounded-full text-sm font-medium bg-emerald-600 text-white transition-all whitespace-nowrap" data-category="all">All News</button>
+                <button onclick="filterNews('climate')" class="news-filter px-4 py-2 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all whitespace-nowrap" data-category="climate">Climate Change</button>
+                <button onclick="filterNews('wildlife')" class="news-filter px-4 py-2 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all whitespace-nowrap" data-category="wildlife">Wildlife (Africa & Asia)</button>
+                <button onclick="filterNews('environment')" class="news-filter px-4 py-2 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all whitespace-nowrap" data-category="environment">Environment</button>
+                <button onclick="filterNews('geopolitics')" class="news-filter px-4 py-2 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all whitespace-nowrap" data-category="geopolitics">Geopolitics</button>
+                <button onclick="filterNews('women-children')" class="news-filter px-4 py-2 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all whitespace-nowrap" data-category="women-children">Women & Children</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main News Content -->
+    <section class="py-16 md:py-24 bg-earth-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Featured Article -->
+            <article class="news-item mb-12 bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300" data-category="climate">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="relative h-64 md:h-full min-h-[400px]">
+                        <img src="https://static.photos/nature/640x360/92" alt="Global warming effects" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Climate Change</div>
+                    </div>
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <div class="flex items-center gap-3 text-sm text-earth-500 mb-3">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="h-4 w-4"></i> January 15, 2025</span>
+                            <span class="w-1 h-1 bg-earth-300 rounded-full"></span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="h-4 w-4"></i> 8 min read</span>
+                        </div>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-earth-800 mb-4 hover:text-emerald-600 transition-colors cursor-pointer">2024 Confirmed as Hottest Year on Record, Breaching 1.5°C Threshold</h2>
+                        <p class="text-earth-600 mb-6 leading-relaxed">Global temperatures in 2024 exceeded 1.5°C above pre-industrial levels for the first time, according to data from Copernicus Climate Change Service and NOAA. The record-breaking heat, driven by continued fossil fuel emissions and strengthened El Niño conditions, contributed to devastating wildfires in California, catastrophic flooding in Spain, and unprecedented heat waves across Southeast Asia. Scientists warn that without immediate emissions reductions, the world risks crossing critical climate tipping points including irreversible ice sheet collapse and Amazon rainforest dieback...</p>
+                        <div class="flex items-center gap-3 mb-6">
+                            <img src="https://static.photos/people/200x200/45" alt="Author" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="text-sm font-semibold text-earth-800">Dr. Sarah Chen</p>
+                                <p class="text-xs text-earth-500">Climate Science Correspondent</p>
+                            </div>
+                        </div>
+                        <button onclick="openArticleModal('climate-record-2024')" class="self-start bg-emerald-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-emerald-700 flex items-center gap-2 group transition-all">
+                            Read Full Article <i data-lucide="arrow-right" class="h-4 w-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Climate Change Section -->
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="thermometer" class="h-5 w-5 text-red-600"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emerald-900">Climate Change</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="climate">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/aerial/640x360/12" alt="Arctic ice melting" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Climate</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 12, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Arctic Sea Ice Reaches Record Winter Low</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">Satellite data reveals Arctic sea ice extent has reached its lowest winter maximum since records began, threatening polar wildlife and accelerating global warming through reduced albedo effect...</p>
+                            <button onclick="openArticleModal('arctic-ice-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="climate">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/industry/640x360/8" alt="Carbon emissions" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Emissions</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 10, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Global CO2 Levels Rise Despite Renewables Growth</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">While renewable energy capacity grew by 50% in 2024, global carbon dioxide emissions continued to rise due to increased fossil fuel consumption in developing economies...</p>
+                            <button onclick="openArticleModal('co2-emissions-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="climate">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/33" alt="Coral bleaching" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Ocean</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 8, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Global Coral Bleaching Event Enters Third Year</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">NOAA confirms the fourth mass global coral bleaching event continues, affecting reefs across the Great Barrier Reef, Caribbean, and Indian Ocean with unprecedented severity...</p>
+                            <button onclick="openArticleModal('coral-bleaching-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Wildlife Facts Section (Africa & Asia) -->
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="paw-print" class="h-5 w-5 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emerald-900">Wildlife Facts: Africa & Asia</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="wildlife">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/67" alt="African elephants" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-emerald-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Africa</div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>Jan 14, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-base text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">African Elephant Populations Stabilize</h4>
+                            <p class="text-earth-600 text-sm mb-3 flex-1">New Great Elephant Census data shows populations in Botswana, Zimbabwe and Tanzania have stabilized, though poaching remains a threat in Central Africa...</p>
+                            <div class="mt-auto pt-3 border-t border-earth-100">
+                                <p class="text-xs text-emerald-600 font-semibold">🐘 415,000 remain in Africa</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="wildlife">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/74" alt="Tigers in Asia" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Asia</div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>Jan 11, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-base text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Wild Tiger Numbers Increase in Nepal</h4>
+                            <p class="text-earth-600 text-sm mb-3 flex-1">Nepal's tiger population has tripled since 2009, reaching 355 individuals through anti-poaching efforts and habitat corridor restoration...</p>
+                            <div class="mt-auto pt-3 border-t border-earth-100">
+                                <p class="text-xs text-emerald-600 font-semibold">🐅 5,574 wild tigers globally</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="wildlife">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/81" alt="Mountain gorillas" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-emerald-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Africa</div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>Jan 9, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-base text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Mountain Gorilla Recovery Continues</h4>
+                            <p class="text-earth-600 text-sm mb-3 flex-1">The mountain gorilla population in the Virunga Mountains has grown to over 1,000 individuals, moving from Critically Endangered to Endangered status...</p>
+                            <div class="mt-auto pt-3 border-t border-earth-100">
+                                <p class="text-xs text-emerald-600 font-semibold">🦍 Only 1,063 remain</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="wildlife">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/56" alt="Snow leopards" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Asia</div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>Jan 7, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-base text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Snow Leopard Habitats Shrinking</h4>
+                            <p class="text-earth-600 text-sm mb-3 flex-1">Climate change is reducing snow leopard habitat across the Himalayas by 23%, forcing them into lower altitudes and increasing human-wildlife conflict...</p>
+                            <div class="mt-auto pt-3 border-t border-earth-100">
+                                <p class="text-xs text-red-600 font-semibold">⚠️ 4,000-6,500 remain</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Environmental Degradation Section -->
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emerald-900">Environmental Degradation Worldwide</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="environment">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/22" alt="Amazon deforestation" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Deforestation</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 13, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Amazon Deforestation Drops 22% in Brazil</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">Brazil's INPE reports significant reduction in forest clearing, though Cerrado savanna destruction continues to rise, threatening biodiversity corridors...</p>
+                            <button onclick="openArticleModal('amazon-deforestation-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="environment">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/38" alt="Plastic pollution" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Pollution</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 9, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">Global Plastic Production Hits 400 Million Tons</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">Only 9% of all plastic ever produced has been recycled, with an estimated 75-199 million tons currently polluting the world's oceans...</p>
+                            <button onclick="openArticleModal('plastic-production-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full" data-category="environment">
+                        <div class="relative h-48">
+                            <img src="https://static.photos/nature/640x360/15" alt="Water scarcity" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Water</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2 text-sm text-earth-500 mb-2">
+                                <i data-lucide="calendar" class="h-3 w-3"></i>
+                                <span>January 6, 2025</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-earth-800 mb-2 hover:text-emerald-600 transition-colors cursor-pointer">UN Report: 2.2 Billion Lack Safe Drinking Water</h4>
+                            <p class="text-earth-600 text-sm mb-4 flex-1">Half the world's population faces severe water scarcity at least one month per year, with climate change exacerbating droughts in East Africa and Central Asia...</p>
+                            <button onclick="openArticleModal('water-scarcity-2024')" class="text-emerald-600 text-sm font-semibold hover:gap-2 transition-all inline-flex items-center gap-1 hover:text-emerald-800">
+                                Read more <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Women, Children & Geopolitics Section -->
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- Women & Children -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="users" class="h-5 w-5 text-purple-600"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-emerald-900">Women & Children</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="women-children">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-purple-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/people/200x200/28" alt="Climate refugee children" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-full font-medium"> displacement</span>
+                                        <span>Jan 12, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('climate-displacement-children')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">Climate Displacement Affects 43 Million Children</h4>
+                                    <p class="text-earth-600 text-sm">UNICEF reports that weather events displaced 43 million children between 2016-2024, with girls facing increased risks of child marriage and educational disruption...</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="women-children">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-pink-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/people/200x200/31" alt="Women farmers" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded-full font-medium">Agriculture</span>
+                                        <span>Jan 8, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('women-farmers-risk')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">Women Farmers Face 30% Greater Climate Risk</h4>
+                                    <p class="text-earth-600 text-sm">FAO study shows women in agriculture, particularly in Sub-Saharan Africa and South Asia, face disproportionate impacts from drought and crop failure...</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="women-children">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-blue-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/people/200x200/35" alt="Girls education" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">Education</span>
+                                        <span>Jan 5, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('climate-education-youth')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">Climate Education Reaches 12 Million Youth</h4>
+                                    <p class="text-earth-600 text-sm">UNESCO's new green curriculum initiative is empowering young women with climate science knowledge across 45 developing nations...</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Geopolitics -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="globe" class="h-5 w-5 text-indigo-600"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-emerald-900">Geopolitics & Environment</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="geopolitics">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-indigo-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/legal/320x240/12" alt="COP29" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-full font-medium">Policy</span>
+                                        <span>Jan 13, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('cop29-finance')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">COP29: Nations Commit $300B Climate Finance</h4>
+                                    <p class="text-earth-600 text-sm">Baku Agreement establishes new collective quantified goal for climate finance, though critics argue amount falls short of actual developing nation needs...</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="geopolitics">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-red-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/nature/320x240/45" alt="Critical minerals" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full font-medium">Resources</span>
+                                        <span>Jan 10, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('critical-minerals')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">Critical Minerals Race Threatens Conservation</h4>
+                                    <p class="text-earth-600 text-sm">Demand for lithium, cobalt and rare earths for batteries is driving mining expansion into Congo Basin and Indonesian rainforests, creating tensions...</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="news-item bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all" data-category="geopolitics">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 flex-shrink-0 bg-green-100 rounded-xl overflow-hidden">
+                                    <img src="https://static.photos/indoor/320x240/8" alt="Trade agreement" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 text-xs text-earth-500 mb-1">
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full font-medium">Trade</span>
+                                        <span>Jan 7, 2025</span>
+                                    </div>
+                                    <h4 onclick="openArticleModal('eu-cbam-trade')" class="font-bold text-base text-earth-800 mb-1 hover:text-emerald-600 transition-colors cursor-pointer">CBAM: EU Carbon Border Tax Shakes Global Trade</h4>
+                                    <p class="text-earth-600 text-sm">The EU's Carbon Border Adjustment Mechanism is reshaping export markets for steel, cement and aluminum from India, China and Russia...</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <section class="bg-emerald-900 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-800 rounded-full opacity-30 -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-emerald-800 rounded-full opacity-30 translate-y-1/2 -translate-x-1/2"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto text-center">
+                    <i data-lucide="newspaper" class="h-12 w-12 text-emerald-300 mx-auto mb-4"></i>
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-white mb-4">Stay Updated on Environmental News</h3>
+                    <p class="text-emerald-100 mb-8">Get weekly curated news on climate, conservation, and environmental geopolitics delivered to your inbox.</p>
+                    
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="Enter your email" required class="flex-1 px-6 py-3 rounded-full border-0 focus:ring-2 focus:ring-emerald-400 outline-none text-earth-800">
+                        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-white px-8 py-3 rounded-full font-semibold transition-all transform hover:scale-105 whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeArticleModal()"></div>
+        <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-fade-in-up">
+                <div class="sticky top-0 bg-white border-b border-earth-100 p-4 flex items-center justify-between z-20">
+                    <div class="flex items-center gap-2">
+                        <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Category</span>
+                        <span class="text-sm text-earth-500" id="modal-date">Date</span>
+                    </div>
+                    <button onclick="closeArticleModal()" class="p-2 hover:bg-earth-100 rounded-full transition-colors">
+                        <i data-lucide="x" class="h-6 w-6 text-earth-600"></i>
+                    </button>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <img id="modal-image" src="" alt="" class="w-full h-64 md:h-80 object-cover rounded-2xl mb-6">
+                    
+                    <h2 id="modal-title" class="font-serif text-2xl md:text-3xl font-bold text-earth-800 mb-4">Article Title</h2>
+                    
+                    <div class="flex items-center gap-3 mb-6 pb-6 border-b border-earth-100">
+                        <img id="modal-author-img" src="" alt="" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p id="modal-author" class="font-semibold text-earth-800">Author Name</p>
+                            <p id="modal-author-title" class="text-sm text-earth-500">Author Title</p>
+                        </div>
+                    </div>
+                    
+                    <div id="modal-content" class="prose prose-emerald max-w-none text-earth-700 leading-relaxed space-y-4 mb-8">
+                        <!-- Article content goes here -->
+                    </div>
+                    
+                    <div class="bg-emerald-50 rounded-xl p-6 border border-emerald-200">
+                        <h4 class="font-semibold text-emerald-900 mb-2 flex items-center gap-2">
+                            <i data-lucide="external-link" class="h-5 w-5"></i>
+                            Source Information
+                        </h4>
+                        <p id="modal-source" class="text-emerald-800 text-sm mb-3">Source details will appear here.</p>
+                        <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm hover:text-emerald-800 transition-colors">
+                            Visit Original Source
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-earth-900 text-earth-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Empowering communities with accurate environmental information, news, and actionable climate solutions.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                        <li><a href="volunteer.html" class="hover:text-emerald-400 transition-colors">Get Involved</a></li>
+                        <li><a href="news.html" class="hover:text-emerald-400 transition-colors">News</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>54 Clyde Rd Eastlea</li>
+                        <li>Harare, Zimbabwe</li>
+                        <li>emeraldclimatehub@gmail.com</li>
+                        <li>+263771718481</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-earth-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2025 EmeraldClimateHub. All rights reserved.</p>
+                <p class="text-sm">Informing for a sustainable future</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const cornerToggle = document.getElementById('corner-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+            setTimeout(() => sidebarOverlay.classList.add('active'), 10);
+            toggleIcon.setAttribute('data-lucide', 'chevron-left');
+            lucide.createIcons();
+            // Hide toggle button when sidebar is open
+            document.getElementById('corner-toggle').classList.add('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+            toggleIcon.setAttribute('data-lucide', 'layout-grid');
+            lucide.createIcons();
+            // Show toggle button when sidebar is closed
+            document.getElementById('corner-toggle').classList.remove('hidden');
+        }
+
+        cornerToggle?.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        sidebarClose?.addEventListener('click', closeSidebar);
+        sidebarOverlay?.addEventListener('click', closeSidebar);
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
+
+        // News Filtering
+        function filterNews(category) {
+            const articles = document.querySelectorAll('.news-item');
+            const buttons = document.querySelectorAll('.news-filter');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-emerald-100', 'text-emerald-700');
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                    btn.classList.add('bg-emerald-100', 'text-emerald-700');
+                }
+            });
+            
+            // Show/hide articles with animation
+            articles.forEach(article => {
+                if (category === 'all' || article.dataset.category === category) {
+                    article.style.display = 'block';
+                    setTimeout(() => {
+                        article.style.opacity = '1';
+                        article.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    article.style.opacity = '0';
+                    article.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        article.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Article Database
+        const articleDatabase = {
+            'climate-record-2024': {
+                title: "2024 Confirmed as Hottest Year on Record, Breaching 1.5°C Threshold",
+                category: "Climate Change",
+                date: "January 15, 2025",
+                image: "https://static.photos/nature/640x360/92",
+                author: "Dr. Sarah Chen",
+                authorTitle: "Climate Science Correspondent",
+                authorImg: "https://static.photos/people/200x200/45",
+                content: `
+                    <p>Global temperatures in 2024 exceeded 1.5°C above pre-industrial levels for the first time, according to data from Copernicus Climate Change Service and NOAA. The record-breaking heat, driven by continued fossil fuel emissions and strengthened El Niño conditions, contributed to devastating wildfires in California, catastrophic flooding in Spain, and unprecedented heat waves across Southeast Asia.</p>
+                    <p>Scientists warn that without immediate emissions reductions, the world risks crossing critical climate tipping points including irreversible ice sheet collapse and Amazon rainforest dieback. The 1.5°C threshold, established in the Paris Agreement, represents a critical limit beyond which climate impacts become significantly more severe.</p>
+                    <p>"This is not just another statistic," says Dr. Chen. "We're seeing the real-world impacts on communities worldwide. From agricultural collapse to extreme weather events, the cost of inaction is becoming impossible to ignore."</p>
+                    <p>The data shows that 2024 temperatures were approximately 1.55°C above pre-industrial levels, with the latter half of the year showing particularly concerning acceleration. Ocean temperatures also reached record highs, affecting marine ecosystems and contributing to more intense tropical storms.</p>
+                    <p>Despite these alarming figures, researchers emphasize that it's never too late to act. Every fraction of a degree matters, and immediate emission reductions can still prevent the worst-case scenarios.</p>
+                `,
+                source: "Data compiled from Copernicus Climate Change Service, NOAA, and the World Meteorological Organization (WMO) annual climate assessment.",
+                sourceLink: "https://climate.copernicus.eu/"
+            },
+            'arctic-ice-2024': {
+                title: "Arctic Sea Ice Reaches Record Winter Low",
+                category: "Climate",
+                date: "January 12, 2025",
+                image: "https://static.photos/aerial/640x360/12",
+                author: "Mark Thompson",
+                authorTitle: "Arctic Research Specialist",
+                authorImg: "https://static.photos/people/200x200/46",
+                content: `
+                    <p>Satellite data from NASA and the National Snow and Ice Data Center (NSIDC) reveals that Arctic sea ice extent has reached its lowest winter maximum since records began in 1979. This alarming milestone threatens polar wildlife and accelerates global warming through the reduced albedo effect.</p>
+                    <p>The Arctic is warming at four times the rate of the global average, a phenomenon known as Arctic amplification. As white ice is replaced by dark ocean water, less sunlight is reflected back into space, accelerating warming further.</p>
+                    <p>Polar bears, walruses, and seals depend on sea ice for hunting and breeding. The declining ice threatens their survival and disrupts entire Arctic ecosystems. Indigenous communities that rely on ice for transportation and hunting are also severely impacted.</p>
+                    <p>"We're witnessing a transformation of the Arctic in real-time," says Thompson. "The ice that has existed for millennia is disappearing before our eyes."</p>
+                `,
+                source: "National Snow and Ice Data Center (NSIDC) and NASA's Goddard Space Flight Center.",
+                sourceLink: "https://nsidc.org/"
+            },
+            'co2-emissions-2024': {
+                title: "Global CO2 Levels Rise Despite Renewables Growth",
+                category: "Emissions",
+                date: "January 10, 2025",
+                image: "https://static.photos/industry/640x360/8",
+                author: "Dr. Elena Rodriguez",
+                authorTitle: "Energy Policy Analyst",
+                authorImg: "https://static.photos/people/200x200/47",
+                content: `
+                    <p>While renewable energy capacity grew by 50% in 2024, global carbon dioxide emissions continued to rise due to increased fossil fuel consumption in developing economies and rebounding industrial activity post-pandemic.</p>
+                    <p>The Global Carbon Project reports that global CO2 emissions reached 37.4 billion tonnes in 2024, an increase of 1.1% from the previous year. Coal emissions, particularly from China and India, continue to drive the upward trend.</p>
+                    <p>"The renewable energy transition is happening, but not fast enough," explains Dr. Rodriguez. "We're essentially running up a down escalator. Every new renewable installation is being outpaced by increased energy demand and continued fossil fuel use."</p>
+                    <p>The report highlights the urgent need for policy interventions, including carbon pricing, stricter emissions standards, and massive investments in clean energy infrastructure in developing nations.</p>
+                `,
+                source: "Global Carbon Project 2024 Budget Report and International Energy Agency (IEA) World Energy Outlook.",
+                sourceLink: "https://www.globalcarbonproject.org/"
+            },
+            'coral-bleaching-2024': {
+                title: "Global Coral Bleaching Event Enters Third Year",
+                category: "Ocean",
+                date: "January 8, 2025",
+                image: "https://static.photos/nature/640x360/33",
+                author: "Prof. James Mitchell",
+                authorTitle: "Marine Biologist",
+                authorImg: "https://static.photos/people/200x200/48",
+                content: `
+                    <p>NOAA has confirmed that the fourth mass global coral bleaching event continues into its third year, affecting reefs across the Great Barrier Reef, Caribbean, and Indian Ocean with unprecedented severity.</p>
+                    <p>Rising ocean temperatures caused by climate change are the primary driver of coral bleaching, which occurs when stressed corals expel the symbiotic algae living in their tissues, causing them to turn white. Without the algae, corals lose their primary food source and are more susceptible to disease.</p>
+                    <p>"We're seeing bleaching in areas that never experienced it before," says Prof. Mitchell. "The Great Barrier Reef has suffered its most widespread bleaching event on record, affecting over 80% of surveyed reefs."</p>
+                    <p>The economic impact is staggering. Coral reefs support 25% of all marine species and provide food and income for over a billion people globally. The loss of reefs threatens tourism industries worth billions of dollars and fishing industries worldwide.</p>
+                `,
+                source: "NOAA Coral Reef Watch and International Coral Reef Initiative (ICRI) assessment.",
+                sourceLink: "https://coralreefwatch.noaa.gov/"
+            },
+            'amazon-deforestation-2024': {
+                title: "Amazon Deforestation Drops 22% in Brazil",
+                category: "Deforestation",
+                date: "January 13, 2025",
+                image: "https://static.photos/nature/640x360/22",
+                author: "Maria Silva",
+                authorTitle: "Conservation Reporter",
+                authorImg: "https://static.photos/people/200x200/49",
+                content: `
+                    <p>Brazil's INPE (National Institute for Space Research) reports a significant 22% reduction in Amazon forest clearing in 2024, marking a turning point in conservation efforts under the current administration.</p>
+                    <p>The reduction represents approximately 5,000 square kilometers less forest destroyed compared to the previous year. The Lula administration's crackdown on illegal mining and logging operations, combined with increased surveillance technology, has contributed to this success.</p>
+                    <p>However, challenges remain. The Cerrado savanna destruction continues to rise, threatening biodiversity corridors and releasing massive amounts of stored carbon. Critics argue that while the Amazon numbers are improving, Brazil's total forest loss remains concerning.</p>
+                    <p>"This is welcome news, but we must remain vigilant," says Silva. "The Amazon is approaching a tipping point where it could cease to function as a rainforest and transition to savanna, with catastrophic global climate implications."</p>
+                `,
+                source: "Brazil's National Institute for Space Research (INPE) and Amazon Environmental Research Institute (IPAM).",
+                sourceLink: "http://www.inpe.br/"
+            },
+            'plastic-production-2024': {
+                title: "Global Plastic Production Hits 400 Million Tons",
+                category: "Pollution",
+                date: "January 9, 2025",
+                image: "https://static.photos/nature/640x360/38",
+                author: "Dr. Lisa Park",
+                authorTitle: "Environmental Chemist",
+                authorImg: "https://static.photos/people/200x200/50",
+                content: `
+                    <p>Global plastic production has reached a staggering 400 million tons annually, with only 9% of all plastic ever produced having been recycled. An estimated 75-199 million tons currently pollute the world's oceans, entering the food chain and affecting marine life.</p>
+                    <p>The fossil fuel industry increasingly sees plastic production as a lifeline as energy transitions away from oil and gas. By 2050, plastic production could account for 20% of global oil consumption.</p>
+                    <p>"Plastic pollution is not just an environmental issue, it's a health crisis," warns Dr. Park. "Microplastics have been found in human blood, lungs, and even placentas. We're literally eating and breathing plastic."</p>
+                    <p>The UN Global Plastics Treaty negotiations continue to face hurdles, with major petrochemical-producing nations resisting binding production limits. Environmental groups are calling for a cap on plastic production and a complete redesign of packaging systems.</p>
+                `,
+                source: "OECD Global Plastics Outlook and Break Free From Plastic coalition report.",
+                sourceLink: "https://www.oecd.org/environment/waste/plastics.htm"
+            },
+            'water-scarcity-2024': {
+                title: "UN Report: 2.2 Billion Lack Safe Drinking Water",
+                category: "Water",
+                date: "January 6, 2025",
+                image: "https://static.photos/nature/640x360/15",
+                author: "Amina Hassan",
+                authorTitle: "Water Rights Advocate",
+                authorImg: "https://static.photos/people/200x200/51",
+                content: `
+                    <p>The latest UN World Water Development Report reveals that 2.2 billion people still lack access to safely managed drinking water, and half the world's population faces severe water scarcity at least one month per year.</p>
+                    <p>Climate change is exacerbating droughts in East Africa and Central Asia while causing more intense flooding in other regions. The report warns that water scarcity could displace 700 million people by 2030.</p>
+                    <p>"Water is not just an environmental issue—it's a human rights issue," says Hassan. "Women and girls bear the burden of water collection in developing nations, walking hours daily instead of attending school or earning income."</p>
+                    <p>The report calls for $1.7 trillion annually in water infrastructure investment and emphasizes nature-based solutions like wetland restoration and forest protection to maintain water cycles.</p>
+                `,
+                source: "UNESCO World Water Development Report 2024 and UN Water Statistics.",
+                sourceLink: "https://www.unwater.org/publications/un-world-water-development-report-2024"
+            },
+            'climate-displacement-children': {
+                title: "Climate Displacement Affects 43 Million Children",
+                category: "Humanitarian",
+                date: "January 12, 2025",
+                image: "https://static.photos/people/200x200/28",
+                author: "Sarah Johnson",
+                authorTitle: "UNICEF Climate Advisor",
+                authorImg: "https://static.photos/people/200x200/52",
+                content: `
+                    <p>UNICEF reports that weather events displaced 43 million children between 2016-2024, with girls facing increased risks of child marriage and educational disruption in displacement camps.</p>
+                    <p>The report highlights that children in sub-Saharan Africa and South Asia are most at risk, with floods, droughts, and storms forcing families to flee their homes. Many displaced children lose access to education, healthcare, and protection systems.</p>
+                    <p>"Climate change is creating a generation of displaced children," says Johnson. "Without intervention, we'll see an entire cohort of young people whose development is permanently affected by environmental shocks."</p>
+                    <p>UNICEF calls for child-centered climate adaptation funding, noting that currently only 2.4% of climate finance targets children specifically.</p>
+                `,
+                source: "UNICEF 'Children Displaced in a Changing Climate' report (2024).",
+                sourceLink: "https://www.unicef.org/reports/children-displaced-changing-climate"
+            },
+            'women-farmers-risk': {
+                title: "Women Farmers Face 30% Greater Climate Risk",
+                category: "Agriculture",
+                date: "January 8, 2025",
+                image: "https://static.photos/people/200x200/31",
+                author: "Dr. Priya Sharma",
+                authorTitle: "Agricultural Economist",
+                authorImg: "https://static.photos/people/200x200/53",
+                content: `
+                    <p>A comprehensive FAO study shows women in agriculture, particularly in Sub-Saharan Africa and South Asia, face disproportionate impacts from drought and crop failure due to limited access to land ownership, credit, and climate-adaptive technologies.</p>
+                    <p>Women produce 60-80% of food in developing countries but own less than 20% of agricultural land. This inequality amplifies climate vulnerability, as women farmers often lack resources to invest in irrigation or drought-resistant seeds.</p>
+                    <p>"Climate change is not gender-neutral," Dr. Sharma emphasizes. "When crops fail, women reduce their own food intake to feed children, face increased domestic violence, and lose economic independence."</p>
+                    <p>The report recommends targeted climate finance for women farmers, land tenure reform, and gender-responsive agricultural extension services.</p>
+                `,
+                source: "FAO 'The Status of Women in Agrifood Systems' report (2024).",
+                sourceLink: "https://www.fao.org/publications/"
+            },
+            'climate-education-youth': {
+                title: "Climate Education Reaches 12 Million Youth",
+                category: "Education",
+                date: "January 5, 2025",
+                image: "https://static.photos/people/200x200/35",
+                author: "Emma Laurent",
+                authorTitle: "Education Programme Officer",
+                authorImg: "https://static.photos/people/200x200/54",
+                content: `
+                    <p>UNESCO's new green curriculum initiative has reached 12 million young women with climate science knowledge across 45 developing nations, empowering them to become climate leaders in their communities.</p>
+                    <p>The program integrates climate education into existing subjects rather than treating it as an add-on, covering climate science, sustainable agriculture, renewable energy, and advocacy skills.</p>
+                    <p>"When girls are educated about climate change, they become multipliers," says Laurent. "They share knowledge with families, start community gardens, and enter green technology fields."</p>
+                    <p>Early results show schools with climate education have 40% higher participation in sustainability projects, with girls leading initiatives at twice the rate of schools without such programs.</p>
+                `,
+                source: "UNESCO 'Greening Education Partnership' progress report.",
+                sourceLink: "https://www.unesco.org/en/greening-education"
+            },
+            'cop29-finance': {
+                title: "COP29: Nations Commit $300B Climate Finance",
+                category: "Policy",
+                date: "January 13, 2025",
+                image: "https://static.photos/legal/320x240/12",
+                author: "Michael Torres",
+                authorTitle: "Climate Finance Reporter",
+                authorImg: "https://static.photos/people/200x200/55",
+                content: `
+                    <p>The Baku Agreement establishes a new collective quantified goal for climate finance, with developed nations committing $300 billion annually by 2035 to support developing countries' climate actions.</p>
+                    <p>While hailed as a step forward, critics argue the amount falls short of the $1.3 trillion annually that developing nations say is needed for adaptation and mitigation. The agreement also includes provisions for carbon credit trading mechanisms and loss and damage funding.</p>
+                    <p>"This is a start, but it's not enough," says Torres. "Developing nations are already experiencing climate impacts they didn't cause, and $300 billion won't cover the damage already done, let alone future needs."</p>
+                    <p>The agreement maintains the principle of 'common but differentiated responsibilities,' acknowledging historical emissions from industrialized nations.</p>
+                `,
+                source: "UNFCCC COP29 Outcome Documents and Climate Action Tracker analysis.",
+                sourceLink: "https://unfccc.int/cop29"
+            },
+            'critical-minerals': {
+                title: "Critical Minerals Race Threatens Conservation",
+                category: "Resources",
+                date: "January 10, 2025",
+                image: "https://static.photos/nature/320x240/45",
+                author: "Dr. Robert Kim",
+                authorTitle: "Mining Geologist",
+                authorImg: "https://static.photos/people/200x200/56",
+                content: `
+                    <p>Demand for lithium, cobalt, and rare earths for batteries is driving mining expansion into the Congo Basin and Indonesian rainforests, creating tensions between clean energy transitions and biodiversity conservation.</p>
+                    <p>The International Energy Agency projects mineral demand for clean energy technologies will quadruple by 2040. Currently, 60% of cobalt comes from the Democratic Republic of Congo, often from artisanal mines with poor labor conditions.</p>
+                    <p>"We can't solve climate change by destroying the last intact forests," argues Dr. Kim. "We need circular economy approaches—recycling existing minerals and designing batteries that use less critical material."</p>
+                    <p>The report calls for binding environmental standards for mining, including biodiversity offsets and strict restoration requirements.</p>
+                `,
+                source: "International Energy Agency (IEA) Critical Minerals Market Review 2024.",
+                sourceLink: "https://www.iea.org/reports/critical-minerals-market-review-2024"
+            },
+            'eu-cbam-trade': {
+                title: "CBAM: EU Carbon Border Tax Shakes Global Trade",
+                category: "Trade",
+                date: "January 7, 2025",
+                image: "https://static.photos/indoor/320x240/8",
+                author: "Anna Schmidt",
+                authorTitle: "Trade Policy Analyst",
+                authorImg: "https://static.photos/people/200x200/57",
+                content: `
+                    <p>The EU's Carbon Border Adjustment Mechanism (CBAM) is reshaping export markets for steel, cement, and aluminum from India, China, and Russia, forcing manufacturers to decarbonize or lose access to European markets.</p>
+                    <p>The mechanism, designed to prevent 'carbon leakage' where production moves to countries with weaker climate rules, requires importers to pay for carbon emissions embedded in their goods.</p>
+                    <p>"CBAM is essentially exporting EU climate policy globally," says Schmidt. "Countries that don't implement carbon pricing will see their products become uncompetitive in the world's largest market."</p>
+                    <p>Developing nations argue the policy unfairly penalizes them while they lack resources to decarbonize. The EU has responded with technical assistance programs, but critics say these are insufficient.</p>
+                `,
+                source: "European Commission CBAM Implementation Report and World Bank Trade Economics brief.",
+                sourceLink: "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+            }
+        };
+
+        // Article Modal Functions
+        function openArticleModal(articleId) {
+            const article = articleDatabase[articleId];
+            if (!article) return;
+
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-category').textContent = article.category;
+            document.getElementById('modal-date').textContent = article.date;
+            document.getElementById('modal-image').src = article.image;
+            document.getElementById('modal-image').alt = article.title;
+            document.getElementById('modal-author').textContent = article.author;
+            document.getElementById('modal-author-title').textContent = article.authorTitle;
+            document.getElementById('modal-author-img').src = article.authorImg;
+            document.getElementById('modal-content').innerHTML = article.content;
+            document.getElementById('modal-source').textContent = article.source;
+            document.getElementById('modal-source-link').href = article.sourceLink;
+
+            document.getElementById('article-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            lucide.createIcons();
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeArticleModal();
+            }
+        });
+
+        // Add animation styles
+        document.querySelectorAll('.news-item').forEach(item => {
+            item.style.transition = 'opacity 0.3s, transform 0.3s';
+        });
+    </script>
+</body>
+</html>

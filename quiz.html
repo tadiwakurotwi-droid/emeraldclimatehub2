@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Quiz - EmeraldClimateHub</title>
+    <meta name="description" content="Test your knowledge on climate change, environment, and geopolitics with our interactive quiz.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        earth: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes starPop {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .star-animation {
+            animation: starPop 0.8s ease-out forwards;
+        }
+        
+        .float-animation {
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        
+        .quiz-option.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        
+        .progress-bar-fill {
+            transition: width 0.5s ease-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-earth-800 bg-earth-50 antialiased">
+
+    <!-- Corner Toggle Button -->
+    <button id="corner-toggle" class="fixed top-4 left-4 z-50 bg-emerald-900 text-white p-3 rounded-full shadow-xl hover:bg-emerald-800 transition-all duration-300 hover:scale-110 border-2 border-emerald-400">
+        <i data-lucide="layout-grid" class="h-6 w-6" id="toggle-icon"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="fixed left-0 top-0 h-full w-64 bg-emerald-900 z-40 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col" id="sidebar">
+        
+        <!-- Close Button -->
+        <button id="sidebar-close" class="absolute top-4 right-4 text-emerald-300 hover:text-white p-2 transition-colors z-50">
+            <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Logo Section -->
+        <div class="pt-16 pb-4 px-4 border-b border-emerald-800 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                    <i data-lucide="users" class="h-6 w-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-white text-lg leading-tight">EmeraldClimate</span>
+                    <span class="text-sm text-emerald-300 leading-tight">Hub</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 space-y-1 px-3">
+            <a href="index.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="home" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Home</span>
+            </a>
+            <a href="about.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="info" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">About</span>
+            </a>
+            
+            <a href="volunteer.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="heart-handshake" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Get Involved</span>
+            </a>
+            <a href="news.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="newspaper" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">News</span>
+            </a>
+            <a href="quiz.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl bg-emerald-800 text-white transition-all group">
+                <i data-lucide="brain" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Quiz</span>
+            </a>
+            <a href="index.html#contact" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="mail" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300"></div>
+
+    <!-- Top Bar -->
+    <div id="navbar" class="fixed top-0 left-0 right-0 h-16 bg-emerald-900/90 backdrop-blur-sm z-20 flex items-center justify-center px-4 lg:px-16">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-white"></i>
+            </div>
+            <span class="text-white font-bold text-lg">EmeraldClimateHub</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.photos/nature/1200x630/99" alt="Quiz background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/80 via-emerald-800/70 to-emerald-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+            <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4 leading-tight">Climate Knowledge Quiz</h1>
+            <p class="text-lg md:text-xl text-emerald-100 max-w-2xl mx-auto">Test your understanding of climate change, environmental science, and global geopolitics.</p>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-16 md:py-24 bg-earth-50 min-h-[60vh]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Quiz Selection Screen -->
+            <div id="quiz-selection" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-emerald-100">
+                <div class="text-center mb-10">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 float-animation">
+                        <i data-lucide="brain" class="h-10 w-10 text-emerald-600"></i>
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-emerald-900 mb-4">Choose Your Challenge</h2>
+                    <p class="text-earth-600 text-lg max-w-md mx-auto">Select how many questions you'd like to answer. Test your knowledge on climate, environment, and geopolitics!</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <button onclick="startQuiz(25)" class="quiz-select-btn group relative bg-gradient-to-br from-emerald-50 to-emerald-100 hover:from-emerald-100 hover:to-emerald-200 p-8 rounded-2xl border-2 border-emerald-200 hover:border-emerald-400 transition-all transform hover:scale-105">
+                        <div class="text-4xl font-bold text-emerald-700 mb-2">25</div>
+                        <div class="text-emerald-600 font-semibold">Quick Quiz</div>
+                        <div class="text-sm text-earth-500 mt-2">Perfect for a quick test</div>
+                        <i data-lucide="zap" class="h-6 w-6 text-emerald-500 absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </button>
+                    
+                    <button onclick="startQuiz(50)" class="quiz-select-btn group relative bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 p-8 rounded-2xl border-2 border-blue-200 hover:border-blue-400 transition-all transform hover:scale-105">
+                        <div class="text-4xl font-bold text-blue-700 mb-2">50</div>
+                        <div class="text-blue-600 font-semibold">Standard Challenge</div>
+                        <div class="text-sm text-earth-500 mt-2">A comprehensive test</div>
+                        <i data-lucide="target" class="h-6 w-6 text-blue-500 absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </button>
+                    
+                    <button onclick="startQuiz(100)" class="quiz-select-btn group relative bg-gradient-to-br from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200 p-8 rounded-2xl border-2 border-purple-200 hover:border-purple-400 transition-all transform hover:scale-105">
+                        <div class="text-4xl font-bold text-purple-700 mb-2">100</div>
+                        <div class="text-purple-600 font-semibold">Climate Expert</div>
+                        <div class="text-sm text-earth-500 mt-2">The ultimate challenge</div>
+                        <i data-lucide="trophy" class="h-6 w-6 text-purple-500 absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </button>
+                </div>
+
+                <div class="bg-emerald-50 rounded-xl p-6 border border-emerald-200">
+                    <h3 class="font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                        <i data-lucide="info" class="h-5 w-5"></i>
+                        Quiz Categories
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Climate Change</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Environment</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Geopolitics</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">Wildlife</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Sustainability</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Question Screen -->
+            <div id="quiz-question-container" class="hidden bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-emerald-100">
+                <!-- Progress Header -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm font-semibold text-emerald-600">Question <span id="current-question-num">1</span> of <span id="total-questions">25</span></span>
+                        <span class="text-sm font-semibold text-earth-600">Score: <span id="current-score">0</span></span>
+                    </div>
+                    <div class="w-full bg-earth-200 rounded-full h-3">
+                        <div id="progress-bar" class="progress-bar-fill bg-gradient-to-r from-emerald-500 to-teal-400 h-3 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Star Animation Container -->
+                <div id="star-container" class="fixed inset-0 flex items-center justify-center pointer-events-none z-50 hidden">
+                    <div class="star-animation">
+                        <i data-lucide="star" class="h-24 w-24 text-yellow-400 fill-yellow-400 drop-shadow-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Question -->
+                <div class="mb-8">
+                    <span id="question-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 mb-4">Category</span>
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold text-earth-800 leading-relaxed">Question text goes here?</h3>
+                </div>
+
+                <!-- Options -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div id="quiz-results" class="hidden bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-emerald-100 text-center">
+                <div id="result-icon" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 bg-gradient-to-br from-emerald-100 to-teal-100">
+                    <i data-lucide="award" class="h-12 w-12 text-emerald-600"></i>
+                </div>
+                
+                <h2 class="font-serif text-3xl font-bold text-emerald-900 mb-2">Quiz Complete!</h2>
+                
+                <div class="my-8">
+                    <div class="text-6xl font-bold text-emerald-600 mb-2"><span id="final-percentage">0</span>%</div>
+                    <div class="text-earth-600 text-lg"><span id="final-score">0</span> correct out of <span id="final-total">25</span></div>
+                </div>
+
+                <div id="result-message-container" class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-6 mb-8 border border-emerald-200">
+                    <p id="result-message" class="text-xl font-semibold text-emerald-900 mb-2">Message here</p>
+                    <p id="result-subtext" class="text-earth-600">Subtext here</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="bg-emerald-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-emerald-700 transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="h-5 w-5"></i>
+                        Try Again
+                    </button>
+                    <a href="index.html" class="bg-white text-emerald-600 border-2 border-emerald-600 px-8 py-4 rounded-full font-semibold hover:bg-emerald-50 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="home" class="h-5 w-5"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-earth-900 text-earth-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2024 EmeraldClimateHub. All rights reserved.</p>
+                <p class="text-sm">54 Clyde Rd Eastlea, Harare, Zimbabwe</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Comprehensive Question Database (100 Questions)
+        const allQuestions = [
+            // Climate Change Questions (1-30)
+            { question: "What is the primary greenhouse gas responsible for global warming?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correct: 1, category: "Climate Change" },
+            { question: "What is the Paris Agreement's target for global temperature rise?", options: ["1.0°C", "1.5°C", "2.0°C", "3.0°C"], correct: 1, category: "Climate Change" },
+            { question: "Which phenomenon occurs when ocean temperatures rise causing coral to expel algae?", options: ["Coral spawning", "Coral bleaching", "Coral fusion", "Coral migration"], correct: 1, category: "Climate Change" },
+            { question: "What percentage of the Earth's surface is covered by water?", options: ["61%", "71%", "81%", "51%"], correct: 1, category: "Climate Change" },
+            { question: "Which renewable energy source harnesses the power of the sun?", options: ["Wind Power", "Hydroelectric", "Solar Energy", "Geothermal"], correct: 2, category: "Climate Change" },
+            { question: "What is the process by which plants absorb CO2 and release oxygen?", options: ["Respiration", "Photosynthesis", "Fermentation", "Combustion"], correct: 1, category: "Climate Change" },
+            { question: "Which of these is NOT a fossil fuel?", options: ["Coal", "Natural Gas", "Solar Energy", "Oil"], correct: 2, category: "Climate Change" },
+            { question: "What does 'Biodiversity' refer to?", options: ["Biofuel production", "Variety of life in all forms", "Biological warfare", "Medical research"], correct: 1, category: "Climate Change" },
+            { question: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], correct: 2, category: "Climate Change" },
+            { question: "What is the main cause of ocean acidification?", options: ["Plastic pollution", "Absorption of CO2", "Oil spills", "Overfishing"], correct: 1, category: "Climate Change" },
+            { question: "Which year was the hottest on record as of 2024?", options: ["2016", "2020", "2023", "2024"], correct: 3, category: "Climate Change" },
+            { question: "What is the 'greenhouse effect'?", options: ["Growing plants in greenhouses", "Trapping of heat by atmospheric gases", "Solar radiation reflection", "Wind pattern changes"], correct: 1, category: "Climate Change" },
+            { question: "Which region is warming fastest due to climate change?", options: ["The Arctic", "The Sahara", "The Amazon", "The Himalayas"], correct: 0, category: "Climate Change" },
+            { question: "What is COP in climate terminology?", options: ["Chief of Police", "Conference of the Parties", "Carbon Output Protocol", "Climate Oversight Panel"], correct: 1, category: "Climate Change" },
+            { question: "Which country emits the most CO2 annually?", options: ["United States", "India", "China", "Russia"], correct: 2, category: "Climate Change" },
+            { question: "What is the main component of natural gas?", options: ["Ethane", "Propane", "Methane", "Butane"], correct: 2, category: "Climate Change" },
+            { question: "Which renewable energy is most used globally?", options: ["Solar", "Wind", "Hydropower", "Geothermal"], correct: 2, category: "Climate Change" },
+            { question: "What causes sea levels to rise?", options: ["Only melting glaciers", "Only thermal expansion", "Both melting ice and thermal expansion", "Underwater volcanic activity"], correct: 2, category: "Climate Change" },
+            { question: "What is carbon sequestration?", options: ["Carbon emission", "Carbon capture and storage", "Carbon trading", "Carbon taxation"], correct: 1, category: "Climate Change" },
+            { question: "Which biome stores the most carbon?", options: ["Tropical rainforest", "Temperate forest", "Peatlands", "Savanna"], correct: 2, category: "Climate Change" },
+            { question: "What is the Keeling Curve?", options: ["A temperature graph", "A CO2 concentration graph", "An ice melt chart", "A sea level graph"], correct: 1, category: "Climate Change" },
+            { question: "Which phenomenon describes extreme weather becoming more frequent?", options: ["Climate variability", "Weather whiplash", "Both A and B", "Seasonal changes"], correct: 2, category: "Climate Change" },
+            { question: "What is the main goal of the Kyoto Protocol?", options: ["Reduce greenhouse gas emissions", "Protect forests", "Promote renewable energy", "Clean oceans"], correct: 0, category: "Climate Change" },
+            { question: "Which sector contributes most to global emissions?", options: ["Transportation", "Energy production", "Agriculture", "Manufacturing"], correct: 1, category: "Climate Change" },
+            { question: "What is a carbon footprint?", options: ["A fossilized footprint", "Total greenhouse gases emitted by an activity", "Forest coverage area", "Carbon tax amount"], correct: 1, category: "Climate Change" },
+            { question: "Which alternative has the lowest carbon footprint?", options: ["Beef", "Chicken", "Lamb", "Vegetables"], correct: 3, category: "Climate Change" },
+            { question: "What is the 'tipping point' in climate science?", options: ["A point of no return in climate systems", "The highest temperature", "The lowest CO2 level", "Peak renewable energy"], correct: 0, category: "Climate Change" },
+            { question: "Which technology captures CO2 from the air?", options: ["Solar panels", "Carbon capture and storage", "Wind turbines", "Hydroelectric dams"], correct: 1, category: "Climate Change" },
+            { question: "What is the albedo effect?", options: ["Heat absorption", "Reflectivity of surfaces", "Wind patterns", "Ocean currents"], correct: 1, category: "Climate Change" },
+            { question: "Which year was the Paris Agreement adopted?", options: ["2010", "2015", "2018", "2020"], correct: 1, category: "Climate Change" },
+            
+            // Environment Questions (31-60)
+            { question: "What is the Great Pacific Garbage Patch?", options: ["An island", "A floating mass of plastic debris", "A coral reef", "An oil spill"], correct: 1, category: "Environment" },
+            { question: "Which material takes the longest to decompose?", options: ["Paper", "Glass", "Plastic bags", "Aluminum cans"], correct: 1, category: "Environment" },
+            { question: "What percentage of plastic is recycled globally?", options: ["9%", "25%", "50%", "75%"], correct: 0, category: "Environment" },
+            { question: "Which ecosystem is known as the 'lungs of the Earth'?", options: ["Amazon Rainforest", "Great Barrier Reef", "Sahara Desert", "Arctic Tundra"], correct: 0, category: "Environment" },
+            { question: "What is the main cause of deforestation?", options: ["Natural fires", "Agriculture and logging", "Climate change only", "Volcanic activity"], correct: 1, category: "Environment" },
+            { question: "Which is the most biodiverse country on Earth?", options: ["Brazil", "Indonesia", "Madagascar", "Australia"], correct: 0, category: "Environment" },
+            { question: "What is eutrophication?", options: ["Water purification", "Excess nutrients causing algal blooms", "Soil erosion", "Air purification"], correct: 1, category: "Environment" },
+            { question: "Which gas is responsible for the ozone layer depletion?", options: ["CO2", "Methane", "CFCs", "Nitrous Oxide"], correct: 2, category: "Environment" },
+            { question: "What is the '3Rs' principle in waste management?", options: ["Reduce, Reuse, Recycle", "Remove, Replace, Restore", "Read, Write, Recycle", "Recover, Repair, Reuse"], correct: 0, category: "Environment" },
+            { question: "Which is the largest threat to marine life?", options: ["Overfishing", "Plastic pollution", "Climate change", "Oil spills"], correct: 1, category: "Environment" },
+            { question: "What is a watershed?", options: ["A storage facility", "An area draining into a river", "A type of wetland", "A dam structure"], correct: 1, category: "Environment" },
+            { question: "Which element causes Minamata disease?", options: ["Lead", "Mercury", "Arsenic", "Cadmium"], correct: 1, category: "Environment" },
+            { question: "What is the main component of acid rain?", options: ["Nitric acid", "Sulfuric acid", "Carbonic acid", "Both nitric and sulfuric acid"], correct: 3, category: "Environment" },
+            { question: "Which layer of the atmosphere contains the ozone layer?", options: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], correct: 1, category: "Environment" },
+            { question: "What is the purpose of wetlands?", options: ["Water filtration and flood control", "Agriculture only", "Housing development", "Mining"], correct: 0, category: "Environment" },
+            { question: "Which is a renewable resource?", options: ["Coal", "Oil", "Solar energy", "Natural gas"], correct: 2, category: "Environment" },
+            { question: "What is the main cause of soil erosion?", options: ["Wind only", "Water only", "Deforestation and poor land use", "Earthquakes"], correct: 2, category: "Environment" },
+            { question: "Which country has the largest forest area?", options: ["Brazil", "Canada", "Russia", "China"], correct: 2, category: "Environment" },
+            { question: "What is 'fracking'?", options: ["A drilling technique for natural gas", "A mining method", "A recycling process", "An agricultural practice"], correct: 0, category: "Environment" },
+            { question: "Which pollutant causes smog?", options: ["Ground-level ozone", "CO2", "Methane", "Water vapor"], correct: 0, category: "Environment" },
+            { question: "What is biodiversity loss?", options: ["Increase in species", "Decrease in variety of life", "Migration of animals", "Climate change only"], correct: 1, category: "Environment" },
+            { question: "Which technology treats wastewater?", options: ["Desalination", "Sewage treatment plants", "Filtration only", "Distillation"], correct: 1, category: "Environment" },
+            { question: "What is the main cause of dead zones in oceans?", options: ["Overfishing", "Nutrient pollution", "Oil spills", "Plastic only"], correct: 1, category: "Environment" },
+            { question: "Which biome has the highest biodiversity?", options: ["Desert", "Tundra", "Tropical rainforest", "Grassland"], correct: 2, category: "Environment" },
+            { question: "What is sustainable agriculture?", options: ["Farming without depleting resources", "Using only organic methods", "Industrial farming", "Subsistence farming"], correct: 0, category: "Environment" },
+            { question: "Which chemical is a major water pollutant?", options: ["Oxygen", "Nitrogen", "Phosphates", "Hydrogen"], correct: 2, category: "Environment" },
+            { question: "What is the purpose of a landfill liner?", options: ["Increase capacity", "Prevent groundwater contamination", "Speed decomposition", "Attract wildlife"], correct: 1, category: "Environment" },
+            { question: "Which is an invasive species?", options: ["Native bees", "Local fish", "Kudzu vine", "Indigenous birds"], correct: 2, category: "Environment" },
+            { question: "What causes light pollution?", options: ["Excessive artificial light", "Sunlight", "Moonlight", "Starlight"], correct: 0, category: "Environment" },
+            { question: "What is the goal of the Montreal Protocol?", options: ["Reduce CO2", "Protect ozone layer", "Stop deforestation", "Clean oceans"], correct: 1, category: "Environment" },
+            
+            // Wildlife Questions (61-80)
+            { question: "Which is the largest land mammal?", options: ["African Elephant", "Blue Whale", "Giraffe", "Polar Bear"], correct: 0, category: "Wildlife" },
+            { question: "What is the primary diet of giant pandas?", options: ["Bamboo", "Fish", "Meat", "Grass"], correct: 0, category: "Wildlife" },
+            { question: "Which animal is known as the 'king of the jungle'?", options: ["Tiger", "Elephant", "Lion", "Gorilla"], correct: 2, category: "Wildlife" },
+            { question: "What is the fastest land animal?", options: ["Cheetah", "Lion", "Leopard", "Gazelle"], correct: 0, category: "Wildlife" },
+            { question: "Which bird cannot fly?", options: ["Eagle", "Penguin", "Sparrow", "Hawk"], correct: 1, category: "Wildlife" },
+            { question: "What is the largest living species of fish?", options: ["Great White Shark", "Whale Shark", "Bluefin Tuna", "Manta Ray"], correct: 1, category: "Wildlife" },
+            { question: "Which mammal lays eggs?", options: ["Kangaroo", "Platypus", "Koala", "Wombat"], correct: 1, category: "Wildlife" },
+            { question: "What is the tallest animal in the world?", options: ["Elephant", "Giraffe", "Ostrich", "Camel"], correct: 1, category: "Wildlife" },
+            { question: "Which animal has the longest lifespan?", options: ["Galapagos Tortoise", "Bowhead Whale", "Both A and B", "Elephant"], correct: 2, category: "Wildlife" },
+            { question: "What is the largest cat species?", options: ["Lion", "Tiger", "Jaguar", "Leopard"], correct: 1, category: "Wildlife" },
+            { question: "Which animal is critically endangered due to poaching?", options: ["Rhino", "Rabbit", "Squirrel", "Deer"], correct: 0, category: "Wildlife" },
+            { question: "What do bees collect from flowers?", options: ["Water", "Nectar and pollen", "Leaves", "Sap"], correct: 1, category: "Wildlife" },
+            { question: "Which marine mammal is known for its intelligence?", options: ["Dolphin", "Seal", "Walrus", "Manatee"], correct: 0, category: "Wildlife" },
+            { question: "What is the largest primate?", options: ["Orangutan", "Gorilla", "Chimpanzee", "Bonobo"], correct: 1, category: "Wildlife" },
+            { question: "Which animal migrates the longest distance?", options: ["Monarch Butterfly", "Arctic Tern", "Whale", "Swallow"], correct: 1, category: "Wildlife" },
+            { question: "What is a group of lions called?", options: ["Pack", "Herd", "Pride", "Flock"], correct: 2, category: "Wildlife" },
+            { question: "Which reptile can change color?", options: ["Crocodile", "Chameleon", "Iguana", "Gecko"], correct: 1, category: "Wildlife" },
+            { question: "What is the only continent without snakes?", options: ["Europe", "Australia", "Antarctica", "South America"], correct: 2, category: "Wildlife" },
+            { question: "Which animal has three hearts?", options: ["Octopus", "Squid", "Both A and B", "Jellyfish"], correct: 2, category: "Wildlife" },
+            { question: "What is the largest living reptile?", options: ["Komodo Dragon", "Saltwater Crocodile", "Anaconda", "Green Iguana"], correct: 1, category: "Wildlife" },
+            
+            // Geopolitics & Sustainability (81-100)
+            { question: "Which country leads in solar energy production?", options: ["USA", "Germany", "China", "India"], correct: 2, category: "Geopolitics" },
+            { question: "What is the EU's Carbon Border Adjustment Mechanism (CBAM)?", options: ["A trade tariff on carbon-intensive imports", "An emissions trading system", "A renewable energy fund", "A climate research program"], correct: 0, category: "Geopolitics" },
+            { question: "Which African country is most vulnerable to climate change?", options: ["South Africa", "Madagascar", "Kenya", "Nigeria"], correct: 1, category: "Geopolitics" },
+            { question: "What is climate migration?", options: ["Movement due to weather patterns", "Displacement due to climate impacts", "Seasonal bird migration", "Tourist travel"], correct: 1, category: "Geopolitics" },
+            { question: "Which international court handles environmental disputes?", options: ["ICJ", "ICC", "ITLOS", "All of the above"], correct: 3, category: "Geopolitics" },
+            { question: "What is the main goal of the SDGs?", options: ["Economic growth only", "Sustainable development by 2030", "Military peace", "Space exploration"], correct: 1, category: "Sustainability" },
+            { question: "Which concept refers to meeting present needs without compromising future generations?", options: ["Economic growth", "Sustainable development", "Industrialization", "Urbanization"], correct: 1, category: "Sustainability" },
+            { question: "What is the circular economy?", options: ["Linear production", "Waste elimination through reuse", "Planned obsolescence", "Mass consumption"], correct: 1, category: "Sustainability" },
+            { question: "Which country has banned single-use plastics?", options: ["Kenya", "USA", "France", "All of these"], correct: 3, category: "Sustainability" },
+            { question: "What is greenwashing?", options: ["Painting buildings green", "False environmental claims", "Recycling programs", "Renewable energy use"], correct: 1, category: "Sustainability" },
+            { question: "Which energy source has the lowest lifecycle emissions?", options: ["Coal", "Natural Gas", "Wind", "Nuclear"], correct: 2, category: "Sustainability" },
+            { question: "What is the main challenge of electric vehicles?", options: ["Battery disposal and mining", "Speed", "Safety", "Comfort"], correct: 0, category: "Sustainability" },
+            { question: "Which country is largest producer of wind energy?", options: ["Denmark", "China", "USA", "Germany"], correct: 1, category: "Geopolitics" },
+            { question: "What is the climate justice movement focused on?", options: ["Economic growth", "Equity in climate action", "Technology development", "Political power"], correct: 1, category: "Geopolitics" },
+            { question: "Which agreement succeeded the Kyoto Protocol?", options: ["Paris Agreement", "Copenhagen Accord", "Rio Declaration", "Montreal Protocol"], correct: 0, category: "Geopolitics" },
+            { question: "What is the largest barrier to climate adaptation in developing countries?", options: ["Lack of awareness", "Funding and technology", "Political will", "Population"], correct: 1, category: "Geopolitics" },
+            { question: "Which region produces 60% of the world's solar panels?", options: ["Europe", "North America", "Asia (mainly China)", "Middle East"], correct: 2, category: "Geopolitics" },
+            { question: "What is the main goal of the Green Climate Fund?", options: ["Support developing nations' climate action", "Fund renewable research", "Pay carbon taxes", "Build green buildings"], correct: 0, category: "Geopolitics" },
+            { question: "Which phenomenon describes climate-induced conflicts?", options: ["Resource wars", "Climate security", "Green peace", "Eco-conflict"], correct: 1, category: "Geopolitics" },
+            { question: "What is the 'loss and damage' mechanism in climate talks?", options: ["Compensation for climate impacts", "Insurance for floods", "Carbon trading", "Debt relief"], correct: 0, category: "Geopolitics" }
+        ];
+
+        // Quiz State
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let totalQuestions = 25;
+
+        // DOM Elements
+        const quizSelection = document.getElementById('quiz-selection');
+        const quizQuestionContainer = document.getElementById('quiz-question-container');
+        const quizResults = document.getElementById('quiz-results');
+        const starContainer = document.getElementById('star-container');
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const cornerToggle = document.getElementById('corner-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+            setTimeout(() => sidebarOverlay.classList.add('active'), 10);
+            toggleIcon.setAttribute('data-lucide', 'chevron-left');
+            lucide.createIcons();
+            document.getElementById('corner-toggle').classList.add('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+            toggleIcon.setAttribute('data-lucide', 'layout-grid');
+            lucide.createIcons();
+            document.getElementById('corner-toggle').classList.remove('hidden');
+        }
+
+        cornerToggle?.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        sidebarClose?.addEventListener('click', closeSidebar);
+        sidebarOverlay?.addEventListener('click', closeSidebar);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
+
+        // Shuffle array function
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Start Quiz
+        function startQuiz(questionCount) {
+            totalQuestions = questionCount;
+            score = 0;
+            currentQuestionIndex = 0;
+            
+            // Shuffle and select questions
+            const shuffled = shuffleArray(allQuestions);
+            currentQuestions = shuffled.slice(0, questionCount);
+            
+            // Hide selection, show question
+            quizSelection.classList.add('hidden');
+            quizQuestionContainer.classList.remove('hidden');
+            quizQuestionContainer.classList.add('fade-in');
+            
+            // Update total display
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('current-score').textContent = '0';
+            
+            updateQuestion();
+        }
+
+        // Update Question Display
+        function updateQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            
+            // Update progress
+            document.getElementById('current-question-num').textContent = currentQuestionIndex + 1;
+            const progress = ((currentQuestionIndex) / totalQuestions) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            // Update question content
+            document.getElementById('question-category').textContent = question.category;
+            document.getElementById('question-text').textContent = question.question;
+            
+            // Update options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option w-full text-left p-4 rounded-xl bg-white border-2 border-earth-200 hover:border-emerald-400 transition-all duration-300 flex items-center gap-4';
+                button.innerHTML = `
+                    <span class="w-10 h-10 rounded-full bg-earth-100 text-earth-700 font-bold flex items-center justify-center text-lg flex-shrink-0 border-2 border-earth-200">${String.fromCharCode(65 + index)}</span>
+                    <span class="text-earth-800 font-medium text-lg">${option}</span>
+                `;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            // Re-initialize icons
+            lucide.createIcons();
+        }
+
+        // Handle Answer Selection
+        function selectAnswer(selectedIndex) {
+            const question = currentQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correct;
+            const buttons = document.querySelectorAll('.quiz-option');
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Show correct/incorrect styling
+            buttons.forEach((btn, idx) => {
+                if (idx === question.correct) {
+                    btn.classList.add('correct');
+                    btn.querySelector('span:first-child').classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                    btn.querySelector('span:first-child').classList.add('bg-red-500', 'text-white', 'border-red-500');
+                }
+            });
+            
+            // Update score if correct
+            if (isCorrect) {
+                score++;
+                document.getElementById('current-score').textContent = score;
+                
+                // Show star animation
+                starContainer.classList.remove('hidden');
+                setTimeout(() => {
+                    starContainer.classList.add('hidden');
+                }, 1500);
+            }
+            
+            // Move to next question after delay
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < totalQuestions) {
+                    updateQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2000);
+        }
+
+        // Show Results
+        function showResults() {
+            quizQuestionContainer.classList.add('hidden');
+            quizResults.classList.remove('hidden');
+            quizResults.classList.add('fade-in');
+            
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            // Update score display
+            document.getElementById('final-percentage').textContent = percentage;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total').textContent = totalQuestions;
+            
+            // Determine message based on percentage
+            let message = '';
+            let subtext = '';
+            let iconHtml = '';
+            let containerClass = '';
+            
+            if (percentage >= 70) {
+                message = "Well done! You do a lot of research on the climate and the environment!";
+                subtext = "You have excellent knowledge of climate science, environmental issues, and global geopolitics. Consider joining us as an educator!";
+                iconHtml = '<i data-lucide="trophy" class="h-12 w-12 text-yellow-500 fill-yellow-500"></i>';
+                containerClass = 'from-yellow-50 to-amber-50 border-yellow-200';
+            } else if (percentage >= 40) {
+                message = "You know more about the Earth than the average person!";
+                subtext = "You have a solid understanding of environmental issues. Keep learning and exploring to become an expert!";
+                iconHtml = '<i data-lucide="award" class="h-12 w-12 text-emerald-600"></i>';
+                containerClass = 'from-emerald-50 to-teal-50 border-emerald-200';
+            } else {
+                message = "Better luck next time!";
+                subtext = "Don't worry! Climate education is a journey. Explore our resources and try again to improve your score.";
+                iconHtml = '<i data-lucide="book-open" class="h-12 w-12 text-blue-600"></i>';
+                containerClass = 'from-blue-50 to-indigo-50 border-blue-200';
+            }
+            
+            // Update UI
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-subtext').textContent = subtext;
+            document.getElementById('result-icon').innerHTML = iconHtml;
+            document.getElementById('result-message-container').className = `bg-gradient-to-r ${containerClass} rounded-2xl p-6 mb-8 border`;
+            
+            // Re-initialize icons
+            lucide.createIcons();
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            quizResults.classList.add('hidden');
+            quizSelection.classList.remove('hidden');
+            quizSelection.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved - EmeraldClimateHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        earth: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-earth-800 bg-earth-50 antialiased">
+
+    <!-- Corner Toggle Button -->
+    <button id="corner-toggle" class="fixed top-4 left-4 z-50 bg-emerald-900 text-white p-3 rounded-full shadow-xl hover:bg-emerald-800 transition-all duration-300 hover:scale-110 border-2 border-emerald-400">
+        <i data-lucide="layout-grid" class="h-6 w-6" id="toggle-icon"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="fixed left-0 top-0 h-full w-64 bg-emerald-900 z-40 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col" id="sidebar">
+        
+        <!-- Close Button -->
+        <button id="sidebar-close" class="absolute top-4 right-4 text-emerald-300 hover:text-white p-2 transition-colors z-50">
+            <i data-lucide="x" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Logo Section -->
+        <div class="pt-16 pb-4 px-4 border-b border-emerald-800 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                    <i data-lucide="users" class="h-6 w-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-white text-lg leading-tight">EmeraldClimate</span>
+                    <span class="text-sm text-emerald-300 leading-tight">Hub</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 space-y-1 px-3">
+            <a href="index.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group">
+                <i data-lucide="home" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Home</span>
+            </a>
+            <a href="about.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="info" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">About</span>
+            </a>
+            
+            <a href="volunteer.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group bg-emerald-800 text-white">
+                <i data-lucide="heart-handshake" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Get Involved</span>
+            </a>
+            <a href="news.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="newspaper" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">News</span>
+            </a>
+            <a href="index.html#contact" class="nav-link flex items-center gap-3 px-3 py-3 rounded-xl text-emerald-200 hover:bg-emerald-800 hover:text-white transition-all group" onclick="closeSidebar()">
+                <i data-lucide="mail" class="h-5 w-5 flex-shrink-0"></i>
+                <span class="font-medium">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300"></div>
+
+    <!-- Top Bar -->
+    <div id="navbar" class="fixed top-0 left-0 right-0 h-16 bg-emerald-900/90 backdrop-blur-sm z-20 flex items-center justify-center px-4 lg:px-16">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-white"></i>
+            </div>
+            <span class="text-white font-bold text-lg">EmeraldClimateHub</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.photos/nature/1200x630/55" alt="Volunteers planting trees" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/70 via-emerald-800/50 to-emerald-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+            <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">Join Our Mission</h1>
+            <p class="text-lg md:text-xl text-emerald-100">Fill out the form below to become a volunteer and help us create a sustainable future.</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="py-16 md:py-24 bg-earth-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-emerald-100">
+                <div class="text-center mb-10">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="heart-handshake" class="h-8 w-8 text-emerald-600"></i>
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-emerald-900 mb-2">Volunteer Registration</h2>
+                    <p class="text-earth-600">Complete the form below to join our volunteer network. We will contact you with upcoming opportunities.</p>
+                </div>
+
+                <form id="volunteer-form" class="space-y-6">
+                    <!-- Name Row -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="firstname" class="block text-sm font-medium text-earth-700 mb-2">First Name *</label>
+                            <input type="text" id="firstname" name="firstname" required 
+                                class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" 
+                                placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label for="surname" class="block text-sm font-medium text-earth-700 mb-2">Surname *</label>
+                            <input type="text" id="surname" name="surname" required 
+                                class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" 
+                                placeholder="Enter your surname">
+                        </div>
+                    </div>
+
+                    <!-- Contact Row -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-earth-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" 
+                                placeholder="Enter your phone number">
+                        </div>
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-earth-700 mb-2">Age *</label>
+                            <input type="number" id="age" name="age" min="16" max="100" required 
+                                class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" 
+                                placeholder="Enter your age">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-earth-700 mb-2">Email Address *</label>
+                        <input type="email" id="email" name="email" required 
+                            class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" 
+                            placeholder="Enter your email address">
+                    </div>
+
+                    <!-- Volunteer Work Options -->
+                    <div>
+                        <label for="volunteer-work" class="block text-sm font-medium text-earth-700 mb-2">Preferred Volunteer Work *</label>
+                        <select id="volunteer-work" name="volunteer_work" required 
+                            class="w-full px-4 py-3 rounded-xl border border-earth-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white">
+                            <option value="">Select an option...</option>
+                            <option value="Tree Planting Initiatives">Tree Planting Initiatives</option>
+                            <option value="Community Clean Ups">Community Clean Ups</option>
+                            <option value="Educational Programs">Educational Programs</option>
+                            <option value="Advocacy and Awareness Campaigns">Advocacy and Awareness Campaigns</option>
+                            <option value="Sustainability Projects">Sustainability Projects</option>
+                        </select>
+                    </div>
+
+                    <!-- Donation Option -->
+                    <div class="bg-emerald-50 rounded-xl p-6 border border-emerald-100">
+                        <label class="block text-sm font-medium text-earth-700 mb-3">Would you like to make a donation?</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <label class="flex items-center gap-3 cursor-pointer bg-white p-3 rounded-lg border border-emerald-200 hover:border-emerald-400 transition-colors flex-1">
+                                <input type="radio" name="donation" value="Yes" class="w-4 h-4 text-emerald-600 border-earth-300 focus:ring-emerald-500">
+                                <span class="text-earth-800 font-medium">Yes, I would like to donate</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer bg-white p-3 rounded-lg border border-emerald-200 hover:border-emerald-400 transition-colors flex-1">
+                                <input type="radio" name="donation" value="No" checked class="w-4 h-4 text-emerald-600 border-earth-300 focus:ring-emerald-500">
+                                <span class="text-earth-800 font-medium">Not at this time</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-btn" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-semibold text-lg hover:bg-emerald-700 transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2">
+                        <span>Send Application</span>
+                        <i data-lucide="send" class="h-5 w-5"></i>
+                    </button>
+                </form>
+
+                <!-- Thank You Message (Hidden by default) -->
+                <div id="thank-you-message" class="hidden mt-8">
+                    <div class="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+                        <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle" class="h-10 w-10 text-emerald-600"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-emerald-900 mb-3">Thank You!</h3>
+                        <p class="text-earth-600 mb-2 text-lg">Your application has been submitted successfully.</p>
+                        <p class="text-sm text-emerald-700 font-medium mb-4">Your information has been sent to emeraldclimatehub@gmail.com</p>
+                        <p class="text-earth-600 mb-6">We will review your application and contact you soon with volunteer opportunities that match your interests.</p>
+                        <a href="index.html" class="inline-flex items-center gap-2 text-emerald-600 font-semibold hover:text-emerald-700 transition-colors hover:gap-3 transition-all">
+                            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                            Return to Homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-earth-900 text-earth-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                
+                <p class="text-sm">&copy; 2024 EmeraldClimateHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const cornerToggle = document.getElementById('corner-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+            setTimeout(() => sidebarOverlay.classList.add('active'), 10);
+            toggleIcon.setAttribute('data-lucide', 'chevron-left');
+            lucide.createIcons();
+            // Hide toggle button when sidebar is open
+            document.getElementById('corner-toggle').classList.add('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+            toggleIcon.setAttribute('data-lucide', 'layout-grid');
+            lucide.createIcons();
+            // Show toggle button when sidebar is closed
+            document.getElementById('corner-toggle').classList.remove('hidden');
+        }
+
+        cornerToggle?.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        sidebarClose?.addEventListener('click', closeSidebar);
+        sidebarOverlay?.addEventListener('click', closeSidebar);
+
+        // Form handling - Send to email
+        document.getElementById('volunteer-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const submitBtn = document.getElementById('submit-btn');
+            const thankYouMsg = document.getElementById('thank-you-message');
+            
+            // Get form data
+            const formData = new FormData(form);
+            const firstname = formData.get('firstname');
+            const surname = formData.get('surname');
+            const phone = formData.get('phone');
+            const email = formData.get('email');
+            const age = formData.get('age');
+            const volunteerWork = formData.get('volunteer_work');
+            const donation = formData.get('donation');
+            
+            // Construct email body
+            const subject = `Volunteer Application from ${firstname} ${surname}`;
+            const body = `New Volunteer Application
+
+Name: ${firstname} ${surname}
+Email: ${email}
+Phone: ${phone}
+Age: ${age}
+
+Volunteer Interest: ${volunteerWork}
+Would like to donate: ${donation}
+
+---
+Sent from EmeraldClimateHub Volunteer Form`;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:emeraldclimatehub@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="flex items-center justify-center gap-2">Sending... <i data-lucide="loader-2" class="h-5 w-5 animate-spin"></i></span>';
+            lucide.createIcons();
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show thank you message after short delay
+            setTimeout(() => {
+                form.style.display = 'none';
+                thankYouMsg.classList.remove('hidden');
+                lucide.createIcons();
+                thankYouMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1000);
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
+    </script>
+</body>
+</html>
